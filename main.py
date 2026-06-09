@@ -21,9 +21,6 @@ def carregar_dados(path):
     '''
     dados = pd.read_csv(path, sep = ';')
 
-    # substitui nulos pela mediana de cada coluna numérica
-    dados = dados.fillna(dados.median(numeric_only=True))
-
     dados_classe = dados['default payment next month']
     dados_atributos = dados.drop(columns=['default payment next month', 'ID'])
 
